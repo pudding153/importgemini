@@ -1,0 +1,20 @@
+from google import genai
+from google.genai import types
+s = input("性格設定: ")
+ai_config = types.GenerateContentConfig(
+    system_instruction = s,
+    max_output_tokens= 200)
+client = genai.Client(api_key="key")
+chat = client.chats.create(
+    model="gemini-3.1-flash-lite",
+    config = ai_config)
+while True:
+    try:
+        user = input("文字を入力... ")
+        if not user.strip():
+            continue
+        response = chat.send_message(user)
+        print(response.text)
+    except KeyboardInterrupt:
+        print("exit")
+        break
